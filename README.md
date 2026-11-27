@@ -8,6 +8,7 @@ Files: `index.html` (Dashboard), `sales.html`, `accounting.html`, `inventory.htm
 ## 1. Create the database (free, about 5 minutes)
 1. Sign up at https://supabase.com and create a new project (note the database password).
 2. Open **SQL Editor > New query**, paste everything from `setup.sql`, and click **Run**.
+   (It must include the `grant` lines. Without them you will see "permission denied for table records".)
 3. Open **Authentication > Users > Add user > Create new user**. Enter your email and a
    password, and tick "Auto Confirm User". This is the login you will use on the site.
 4. IMPORTANT: open **Authentication > Sign In / Providers > Email** (or Settings) and turn

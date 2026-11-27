@@ -145,3 +145,11 @@ tfoot td{background:#fff3c7;text-align:right;font-weight:bold}
 #lg #lt{position:absolute;right:6px;top:6px;width:auto;padding:6px 10px;background:#fffdf7;color:#603a20;border:1px solid #d9c9a0;font-size:12px}
 #lg #lt:hover{background:#f4f1dc}
 #lg button:disabled{opacity:.6;cursor:wait}
+
+.brand.logo{display:block;background:none;border:0;border-radius:0;padding:10px 14px 16px;margin:0 4px 14px;box-shadow:none}
+.brand.logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px rgba(255,255,255,.6))}
+.welcome .cap-img{height:54px;width:auto;flex:none}
+#lg .lglogo{display:block;width:190px;max-width:70%;height:auto;margin:0 auto 10px}
+#lg .lgbox{text-align:center}
+#lg .lgbox input{text-align:left}
+@media(max-width:900px){.brand.logo{padding:8px}.brand.logo img{width:150px;margin:0 auto}.welcome .cap-img{height:42px}}

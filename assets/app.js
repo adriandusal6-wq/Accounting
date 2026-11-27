@@ -195,7 +195,7 @@ document.addEventListener('change',e=>{
   if(d.shop){SHOP=Object.assign(SHOP,d.shop);saveShop()}
   save(rs);saveShop();cur=null;route();alert('Restore complete.')}catch(x){alert('That file is not a valid TEMTOPIA backup.')}})});
 function showLogin(){
- document.body.insertAdjacentHTML('beforeend','<div id="lg"><form class="lgbox" id="lf" novalidate><h2>🧋 TEMTOPIA</h2><p>Sign in to open your ledger.</p><input id="le" type="email" placeholder="Email" autocomplete="username"><div class="pw"><input id="lp" type="password" placeholder="Password" autocomplete="current-password"><button type="button" id="lt">Show</button></div><p id="lm" role="alert"></p><button type="submit" id="ls">Sign in</button></form></div>');
+ document.body.insertAdjacentHTML('beforeend','<div id="lg"><form class="lgbox" id="lf" novalidate><img class="lglogo" src="assets/logo.png" alt="TEMTOPIA"><p>Sign in to open your ledger.</p><input id="le" type="email" placeholder="Email" autocomplete="username"><div class="pw"><input id="lp" type="password" placeholder="Password" autocomplete="current-password"><button type="button" id="lt">Show</button></div><p id="lm" role="alert"></p><button type="submit" id="ls">Sign in</button></form></div>');
  $('#lt').onclick=()=>{const p=$('#lp'),h=p.type=='password';p.type=h?'text':'password';$('#lt').textContent=h?'Hide':'Show'};
  $('#lf').onsubmit=async e=>{
   e.preventDefault();const m=$('#lm'),b=$('#ls'),em=$('#le').value.trim(),pw=$('#lp').value;
@@ -205,7 +205,7 @@ function showLogin(){
   catch(x){m.textContent=(x&&x.message)||'Could not sign in. Check your internet and the keys in assets/config.js.'}
   b.disabled=false;b.textContent='Sign in'}}
 async function boot(){
- try{await loadAll()}catch(e){$('#view').innerHTML='<div class=card><b>Could not load data</b><small>'+esc(e.message||e)+'</small></div>';return}
+ try{await loadAll()}catch(e){$('#bt').textContent=PG[pg].t;$('#bs').textContent=PG[pg].s;$('#bi').textContent=PG[pg].i;$('#view').innerHTML='<div class=card><b>Could not load data</b><small>'+esc(e.message||e)+'</small></div>';return}
  if(SB&&!$('#so'))$('#nav').insertAdjacentHTML('afterend','<button id=so style="margin:0 8px 14px">Sign out</button>');
  route()}
 $('#mode').textContent=SB?'Connected to your database. Records are saved online.':(CFG.supabaseUrl&&!window.supabase?'Could not load the database library (check your internet). Records are NOT being saved online.':'Offline mode: records are saved in this browser only. Add your database keys in assets/config.js.');
