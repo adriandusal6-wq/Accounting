@@ -7,37 +7,73 @@ dsl:{n:'Daily Sales Ledger',a:'Shop Record',id:['dt','sh'],S:[
 ['f',3,[['Total Sales','ts','=sum:rows:am'],['Cash Counted','cc','n'],['Remarks','rm','a']]]]},
 sl:{n:'Subsidiary Ledger',a:'Appendix 6',id:['ac'],S:[['f',2,EF],['f',2,[['Account of','ac'],['GL Account Code','gl'],['Office/Address','ad'],['SL Account Code','sl'],['Contact Person','cp'],['Contact Number/Email Address','cn']]],['T','rows',15,LED,['d','c']]]},
 gl:{n:'General Ledger',a:'Appendix 5',id:['at'],S:[['f',2,[...EF,['Account Title','at'],['UACS Object Code','uc']]],['T','rows',15,LED,['d','c']]]},
-dv:{n:'Disbursement Voucher',a:'Appendix 32',id:['dv','py'],S:[
-['f',2,[...EF,['Date','dt','d'],['DV No.','dv'],['Mode of Payment','mp','s:MDS Check|Commercial Check|ADA|Others'],['If Others, specify','mo'],['Payee','py'],['TIN/Employee No.','tn'],['ORS/BURS No.','or'],['Address','ad']]],
-['T','rows',6,[['Particulars','p','a'],['Responsibility Center','rc','t'],['MFO/PAP','mf','t'],['Amount','a','n']],['a']],
-['f',1,[['Amount Due','due','=sum:rows:a']]],
-['h','A. Certified: Expenses/Cash Advance necessary, lawful and incurred under my direct supervision'],
-['f',2,[['Printed Name of Supervisor','sn'],['Designation','sd']]],
-['h','B. Accounting Entry'],['T','acct',4,[['Account Title','at','t'],['UACS Code','uc','t'],['Debit','d','n'],['Credit','c','n']],['d','c']],
-['h','C. Certified'],
-['f',1,[['Cash available','k1','k'],['Subject to Authority to Debit Account (when applicable)','k2','k'],['Supporting documents complete and amount claimed proper','k3','k']]],
-['f',3,[['Printed Name (Head, Accounting Unit/Authorized Representative)','cn'],['Position','cp'],['Date','cd','d']]],
-['h','D. Approved for Payment'],
-['f',3,[['Printed Name (Agency Head/Authorized Representative)','an'],['Position','ap'],['Date','ad2','d']]],
-['h','E. Receipt of Payment'],
-['f',3,[['Check/ADA No.','ch'],['Date','chd','d'],['Bank Name & Account Number','bk'],['Printed Name','rn'],['Date','rd','d'],['JEV No.','jv'],['JEV Date','jd','d'],['Official Receipt No. & Date/Other Documents','orr']]]]},
+dv:{n:'Disbursement Voucher',a:'Appendix 32',coa:1,id:['dv','py'],S:[
+['B',12,[
+['Entity Name','en','',81,{r:3,c:1,b:1,cl:'enc',ft:'<div class=ttl>DISBURSEMENT VOUCHER</div>'}],['Fund Cluster :','fc','',19,{b:1}],
+['Date :','dt','d',19,{i:1,b:1}],['DV No. :','dv','',19,{i:1,b:1}],
+['Mode of Payment',null,'',11,{b:1,cl:'nbr'}],['',null,'',89,{cl:'nb',seg:[['mp','m:MDS Check|Commercial Check|ADA|Others'],'(Please specify)',['mo','']]}],
+['Payee',null,'',11,{b:1}],['','py','',42],['TIN/Employee No.:','tn','',28,{i:1,cl:'nb'}],['ORS/BURS No.:','or','',19,{i:1,cl:'nb'}],
+['Address',null,'',11,{b:1}],['','ad','',89]],'g100'],
+['T','rows',5,[['Particulars','p','a',50],['Responsibility Center','rc','t',16],['MFO/PAP','mf','t',15],['Amount','a','n',19]]],
+['B',12,[['Amount Due',null,'',50,{b:1,c:1}],['',null,'',16],['',null,'',15],['','due','=sum:rows:a',19]],'g100'],
+['B',12,[['<b>A.</b>',null,'',3,{c:1}],['Certified: Expenses/Cash Advance necessary, lawful and incurred under my direct supervision.',null,'',97,{cl:'bl nb'}],
+['','sn','',100,{c:1,cl:'sgf sgl',cap:'Printed Name, Designation and Signature of Supervisor'}]],'g100 nl'],
+['B',12,[['<b>B.</b>',null,'',3,{c:1}],['Accounting Entry:',null,'',97,{cl:'bl nb'}]],'g100 nl'],
+['T','acct',3,[['Account Title','at','t',53],['UACS Code','uc','t',15],['Debit','d','n',16],['Credit','c','n',16]]],
+['B',12,[
+['<b>C.</b>',null,'',3,{c:1,cl:'bb'}],['Certified:',null,'',50,{b:1,cl:'bl bb'}],['<b>D.</b>',null,'',3,{c:1,cl:'bl bb'}],['Approved for Payment',null,'',44,{b:1,cl:'bl bb'}],
+['Cash available','k1','k',53,{i:1,cl:'nb'}],['',null,'',47,{r:3,cl:'bl'}],
+['Subject to Authority to Debit Account (when applicable)','k2','k',53,{i:1,cl:'nb'}],
+['Supporting documents complete and amount claimed proper','k3','k',53,{i:1,cl:'nb'}]],'g100 nl'],
+['B',12,[
+['Signature',null,'',11,{c:1}],['',null,'',42,{cl:'sgb'}],['Signature',null,'',12,{c:1}],['',null,'',35,{cl:'sgb'}],
+['Printed Name',null,'',11,{c:1}],['','cn','',42],['Printed Name',null,'',12,{c:1}],['','an','',35],
+['Position',null,'',11,{c:1}],['','cp','',42,{cap:'Head, Accounting Unit/Authorized Representative'}],['Position',null,'',12,{c:1}],['','ap','',35,{cap:'Agency Head/Authorized Representative'}],
+['Date',null,'',11,{c:1}],['','cd','d',42],['Date',null,'',12,{c:1}],['','ad2','d',35]],'g100'],
+['B',12,[
+['<b>E.</b> Receipt of Payment',null,'',81,{b:1}],['JEV No.','jv','',19,{i:1,cl:'nb'}],
+['Check/ ADA No. :',null,'',10],['','ch','',27],['Date :','chd','d',16,{i:1,cl:'nb'}],['Bank Name &amp; Account Number:','bk','',28,{cl:'nb'}],['Date','jd','d',19,{r:3,cl:'nb'}],
+['Signature :',null,'',10],['',null,'',27,{cl:'sgb'}],['Date :','rd','d',16,{i:1,cl:'nb'}],['Printed Name:','rn','',28,{cl:'nb'}],
+['Official Receipt No. &amp; Date/Other Documents','orr','',81,{cl:'nb'}]],'g100']
+]},
 jev:{n:'Journal Entry Voucher',a:'Appendix 36',id:['jev'],S:[['f',2,[...EF,['JEV No.','jev'],['Date','dt','d']]],
 ['T','rows',15,[['Responsibility Center','rc','t'],['Accounts and Explanation','p','a'],['UACS Object Code','uc','t'],['P','pr','t'],['Debit','d','n'],['Credit','c','n']],['d','c']],
 ['f',2,[['Prepared by (Accounting Personnel)','pb'],['Certified Correct (Head, Accounting Division/Unit)','cc']]]]},
-lr:{n:'Liquidation Report',a:'Appendix 44',id:['sn','pc'],S:[
-['f',3,[['Period Covered','pc'],['Serial No.','sn'],['Date','dt','d'],...EF,['Responsibility Center Code','rc']]],
-['T','rows',12,[['Particulars','p','a'],['Amount','a','n']],['a']],
-['f',2,[['TOTAL AMOUNT SPENT','sp','=sum:rows:a'],['Cash Advance per DV No.','dvn'],['DTD','dvd','d'],['Amount of Cash Advance','ca','n'],['Amount Refunded per OR No.','orn'],['DTD','ord','d'],['Amount Refunded','rf','n'],['AMOUNT TO BE REIMBURSED','rb','=lr']]],
-['h','Certifications'],
-['f',3,[['A. Claimant (Signature over Printed Name)','a1'],['B. Immediate Supervisor','b1'],['C. Head, Accounting Division/Unit','c1'],['Date','a2','d'],['Date','b2','d'],['Date','c2','d'],['JEV No.','jv']]]]},
+lr:{n:'Liquidation Report',a:'Appendix 44',coa:1,id:['sn','pc'],S:[
+['B',12,[
+['Period Covered','pc','',8,{r:2,c:1,i:1,hd:'LIQUIDATION REPORT'}],['Serial No.:','sn','',4,{i:1}],['Date:','dt','d',4,{i:1}],
+['Entity Name :','en','',8,{i:1,b:1}],['Responsibility Center Code:','rc','',4,{r:2}],['Fund Cluster :','fc','',8,{i:1,b:1}]]],
+['T','rows',16,[['PARTICULARS','p','a',66.67],['AMOUNT','a','n',33.33]]],
+['B',12,[
+['TOTAL AMOUNT SPENT',null,'',8,{cl:'ind'}],['','sp','=sum:rows:a',4],
+['',null,'',8,{cl:'ind',seg:['AMOUNT OF CASH ADVANCE PER DV NO.',['dvn',''],'DTD.',['dvd','d']]}],['','ca','n',4],
+['',null,'',8,{cl:'ind',seg:['AMOUNT REFUNDED PER OR NO.',['orn',''],'DTD.',['ord','d']]}],['','rf','n',4],
+['AMOUNT TO BE REIMBURSED',null,'',8,{cl:'ind'}],['','rb','=lr',4]]],
+['B',12,[
+['<b class=bx>A</b> Certified: Correctness of the above data',null,'',4],
+['<b class=bx>B</b> Certified: Purpose of travel / cash advance duly accomplished',null,'',4,{cl:'bl'}],
+['<b class=bx>C</b> Certified: Supporting documents complete and proper',null,'',4,{cl:'bl'}],
+['','a1','',4,{c:1,cl:'sgf',cap:'Signature over Printed Name<br>Claimant'}],
+['','b1','',4,{c:1,cl:'sgf bl',cap:'Signature over Printed Name<br>Immediate Supervisor'}],
+['','c1','',4,{c:1,cl:'sgf bl',cap:'Signature over Printed Name<br>Head, Accounting Division Unit'}],
+['',null,'',4],['',null,'',4,{cl:'bl'}],['JEV No.:','jv','',4,{i:1,cl:'bl'}],
+['Date:','a2','d',4,{i:1}],['Date:','b2','d',4,{i:1,cl:'bl'}],['Date:','c2','d',4,{i:1,cl:'bl'}]],'nl']
+]},
 slc:{n:'Supplies Ledger Card',a:'Appendix 57',id:['it','ic'],S:[['f',2,[...EF,['Item','it'],['Item Code','ic'],['Description','ds'],['Re-order Point','rp'],['Unit of Measurement','um']]],
 ['T','rows',20,[['Date','dt','d'],['Reference','rf','t'],['Receipt Qty.','rq','n'],['Receipt Unit Cost','ru','n'],['Receipt Total Cost','rt','=mul:rq:ru'],['Issue Qty.','iq','n'],['Issue Unit Cost','iu','n'],['Issue Total Cost','xt','=mul:iq:iu'],['Balance Qty.','bq','=run:rq:iq'],['Balance Unit Cost','bu','=div:bt:bq'],['Balance Total Cost','bt','=run:rt:xt'],['No. of Days to Consume','nd','n']],['rq','rt','iq','xt']]]},
 sc:{n:'Stock Card',a:'Appendix 58',id:['it','sn'],S:[['f',2,[...EF,['Item','it'],['Stock No.','sn'],['Description','ds'],['Re-order Point','rp'],['Unit of Measurement','um']]],
 ['T','rows',15,[['Date','dt','d'],['Reference','rf','t'],['Receipt Qty.','r','n'],['Issue Qty.','i','n'],['Issue Office','of','t'],['Balance Qty.','b','=run:r:i'],['No. of Days to Consume','nd','n']],['r','i']]]},
-pr:{n:'Purchase Request',a:'Appendix 60',id:['pn','pu'],S:[['f',2,[...EF,['Office/Section','os'],['PR No.','pn'],['Responsibility Center Code','rc'],['Date','dt','d']]],
-['T','rows',12,[['Stock/Property No.','sp','t'],['Unit','u','t'],['Item Description','p','a'],['Quantity','q','n'],['Unit Cost','uc','n'],['Total Cost','tc','=mul:q:uc']],['tc']],
-['f',1,[['Purpose','pu','a']]],
-['f',2,[['Requested by (Printed Name)','rn'],['Approved by (Printed Name)','an'],['Designation','rd'],['Designation','ad']]]]},
+pr:{n:'Purchase Request',a:'Appendix 60',coa:1,id:['pn','pu'],S:[
+['t','PURCHASE REQUEST'],
+['B',12,[['Entity Name:','en','',7,{i:1,b:1}],['Fund Cluster:','fc','',5,{i:1,b:1}]],'pl'],
+['B',12,[['Office/Section :','os','',4,{r:2}],['PR No.:','pn','',5,{i:1,b:1}],['Date:','dt','d',3,{r:2,b:1}],['Responsibility Center Code :','rc','',5,{i:1,b:1}]]],
+['T','rows',20,[['Stock/ Property No.','sp','t',14],['Unit','u','t',10],['Item Description','p','a',34],['Quantity','q','n',12],['Unit Cost','uc','n',15],['Total Cost','tc','=mul:q:uc',15]]],
+['B',12,[['Purpose:','pu','a',12,{i:1,cl:'tall'}]],'nl'],
+['B',12,[['',null,'',2],['Requested by:',null,'',5,{b:1}],['Approved by:',null,'',5,{b:1,cl:'bl'}],
+['Signature :',null,'',2],['',null,'',5,{cl:'sgb'}],['',null,'',5,{cl:'sgb bl'}],
+['Printed Name :',null,'',2],['','rn','',5],['','an','',5,{cl:'bl'}],
+['Designation :',null,'',2],['','rd','',5],['','ad','',5,{cl:'bl'}]],'nl']
+]},
 po:{n:'Purchase Order',a:'Appendix 61',id:['pn','su'],S:[['f',2,[['Entity Name','en'],['P.O. No.','pn'],['Supplier','su'],['Date','dt','d'],['Address','ad'],['Mode of Procurement','mp'],['TIN','ti']]],
 ['f',2,[['Place of Delivery','pd'],['Delivery Term','dtm'],['Date of Delivery','dd','d'],['Payment Term','pt']]],
 ['T','rows',10,[['Stock/Property No.','sp','t'],['Unit','u','t'],['Description','p','a'],['Quantity','q','n'],['Unit Cost','uc','n'],['Amount','am','=mul:q:uc']],['am']],
@@ -66,31 +102,44 @@ function blank(f){return{id:Date.now()+''+Math.random().toString(36).slice(2,5),
 function pre(f){const j=JSON.stringify(F[f].S),v={};if(j.includes('"en"')){v.en=SHOP.name||'TEMTOPIA';if(SHOP.fc)v.fc=SHOP.fc}if(j.includes('"dt"'))v.dt=TD;return v}
 function ctl(t,a){
  if(t=='d')return`<input type=date ${a}>`;
- if(t=='n')return`<input type=number step=any inputmode=decimal ${a}>`;
+ if(t=='n'){const k=(a.match(/data-(?:k|c)=(\w+)/)||[])[1];return`<input type=text inputmode=decimal ${QTY.includes(k)?'':'data-n=1 '}${a}>`}
  if(t=='a')return`<textarea rows=1 ${a}></textarea>`;
  if(t=='k')return`<input type=checkbox ${a}>`;
+ if(t&&t[0]=='m'){const nm=(a.match(/data-k=(\w+)/)||[])[1];return`<span class=rg>${t.slice(2).split('|').map(o=>`<label class=rd><input type=radio name=${nm} value="${o}" ${a}> ${o}</label>`).join('')}</span>`}
  if(t&&t[0]=='s')return`<select ${a}><option></option>${t.slice(2).split('|').map(o=>`<option>${o}</option>`).join('')}</select>`;
  if(t&&t[0]=='=')return`<input readonly class=ro ${a}>`;
  return`<input ${a}>`}
+function cell(x){
+ const[l,k,t,sp,o]=x,op=o||{},st=`grid-column:span ${sp||1}${op.r?`;grid-row:span ${op.r}`:''}`;
+ const cl='ce'+(op.c?' ctr':'')+(op.b?' bd':'')+(op.cl?' '+op.cl:'');
+ const hd=op.hd?`<div class=hdt>${op.hd}</div>`:'',cap=op.cap?`<small>${op.cap}</small>`:'',ft=op.ft||'';
+ if(op.seg)return`<div class="${cl}" style="${st}"><div class=il>${op.seg.map(g=>typeof g=='string'?`<span>${g}</span>`:ctl(g[1],`data-k=${g[0]}`)).join('')}</div></div>`;
+ if(!k)return`<div class="${cl}" style="${st}">${hd}${l?`<div>${l}</div>`:''}${cap}</div>`;
+ const c=ctl(t,`data-k=${k}`),sp2=l?`<span>${l}</span>`:'',b=t=='k'?c+sp2:sp2+c,tag=t&&t[0]=='m'?'div':'label';
+ return`<${tag} class="${cl}" style="${st}">${hd}${op.i?`<div class=il>${b}</div>`:b}${cap}${ft}</${tag}>`}
 function tbl(s){
  const[,k,n,cols,sum]=s,rows=cur.t[k]=cur.t[k]||[];
  while(rows.length<n)rows.push({});
- let h=`<div class=tw><table><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join('')}<th class=no></th></tr></thead><tbody>`;
+ let h=`<div class=tw><table><thead><tr>${cols.map(c=>`<th${c[3]?` style="width:${c[3]}%"`:''}>${c[0]}</th>`).join('')}<th class=no></th></tr></thead><tbody>`;
  rows.forEach((r,i)=>{h+='<tr>'+cols.map(c=>`<td>${ctl(c[2],`data-t=${k} data-i=${i} data-c=${c[1]}`)}</td>`).join('')+`<td class=no><button class=x data-del="${k}:${i}">×</button></td></tr>`});
  h+='</tbody>';
  if(sum){const f=cols.findIndex(c=>sum.includes(c[1]));h+=`<tfoot><tr><td colspan=${f}><b>Totals</b></td>`+cols.slice(f).map(c=>`<td>${sum.includes(c[1])?`<b data-sum="${k}:${c[1]}"></b>`:''}</td>`).join('')+'<td class=no></td></tr></tfoot>'}
- return h+`</table></div><button class="no b" data-add=${k}>+ Add row</button>`}
+ const ad=`<button class="no b" data-add=${k}>+ Add row</button>`;
+ return F[cur.f].coa?h+`</table>${ad}</div>`:h+`</table></div>${ad}`}
 function build(){
- const f=F[cur.f];let h=`<div class=ap>${f.a}</div><h2>${f.n.toUpperCase()}</h2>`;
+ const f=F[cur.f];let h=f.coa?'':`<div class=ap>${f.a}</div><h2>${f.n.toUpperCase()}</h2>`;
  f.S.forEach(s=>{
   if(s[0]=='h')h+=`<div class=hd>${s[1]}</div>`;
   else if(s[0]=='f')h+=`<div class=g style="--c:${s[1]}">`+s[2].map(x=>`<label class="${x[2]=='k'?'ck':''}"><span>${x[0]}</span>${ctl(x[2],`data-k=${x[1]}`)}</label>`).join('')+'</div>';
+  else if(s[0]=='t')h+=`<div class=ctt>${s[1]}</div>`;
+  else if(s[0]=='B')h+=`<div class="fm ${s[3]||''}">${s[2].map(cell).join('')}</div>`;
   else h+=tbl(s)});
- $('#paper').innerHTML=h;
+ $('#paper').classList.toggle('coa',!!f.coa);$('#paper').dataset.f=cur.f;
+ $('#paper').innerHTML=f.coa?`<div class=sc><div class=cf><div class=ap>${f.a}</div>${h}</div></div>`:h;
  $$('[data-k]').forEach(e=>setv(e,cur.v[e.dataset.k]));
  $$('[data-t]').forEach(e=>setv(e,(cur.t[e.dataset.t][e.dataset.i]||{})[e.dataset.c]));
  calc();fit();document.title=f.n}
-function setv(e,v){if(e.type=='checkbox')e.checked=!!v;else e.value=v??''}
+function setv(e,v){if(e.type=='checkbox')e.checked=!!v;else if(e.type=='radio')e.checked=e.value==v;else e.value=(e.dataset.n&&v!==''&&v!=null&&e!==document.activeElement)?fmt(num(v)):(v??'')}
 function fit(){$$('textarea').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'})}
 function calc(){
  const f=F[cur.f];
@@ -106,7 +155,7 @@ function calc(){
      r[c[1]]=has?v:'';
      const el=$(`[data-t=${k}][data-i="${i}"][data-c=${c[1]}]`);if(el)el.value=has?fmt(v):''}}));
    (sum||[]).forEach(c=>{const el=$(`[data-sum="${k}:${c}"]`);if(el)el.textContent=fmt(cur.t[k].reduce((a,r)=>a+num(r[c]),0))})}
-  else if(s[0]=='f')s[2].forEach(x=>{
+  else if(s[0]=='f'||s[0]=='B')s[2].forEach(x=>{
    if(x[2]&&x[2][0]=='='){
     const p=x[2].split(':');let v;
     if(p[0]=='=sum')v=cur.t[p[1]].reduce((a,r)=>a+num(r[p[2]]),0);
@@ -118,7 +167,11 @@ function touch(){
  cur.u=Date.now();if(!DB.includes(cur))DB.unshift(cur);
  $('#st').textContent='Saving shop record…';clearTimeout(tm);
  tm=setTimeout(async()=>{try{await save(cur);$('#st').textContent='Saved '+new Date().toLocaleTimeString()+(SB?' to database':'')}catch(e){$('#st').textContent='Save failed: '+(e.message||e)}list()},400)}
+const QTY=['q','rq','iq','r','i','nd'];
+document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.n&&t.value!==''){const n=num(t.value.replace(/,/g,''));t.value=String(n)}});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.dataset.n&&t.value!=='')t.value=fmt(num(t.value.replace(/,/g,'')))});
 document.addEventListener('input',e=>{
+ if(e.target.dataset&&e.target.dataset.n)e.target.value=e.target.value.replace(/[^0-9.\-]/g,'');
  const d=e.target.dataset;
  if(d.k)cur.v[d.k]=e.target.type=='checkbox'?e.target.checked:e.target.value;
  else if(d.t)cur.t[d.t][d.i][d.c]=e.target.value;else return;
@@ -210,3 +263,10 @@ async function boot(){
  route()}
 $('#mode').textContent=SB?'Connected to your database. Records are saved online.':(CFG.supabaseUrl&&!window.supabase?'Could not load the database library (check your internet). Records are NOT being saved online.':'Offline mode: records are saved in this browser only. Add your database keys in assets/config.js.');
 (async()=>{if(SB){const{data}=await SB.auth.getSession();if(!data.session)return showLogin()}boot()})();
+
+/* Fit the COA-style forms on ONE page when printing */
+function fitPrint(on){/* no scaling: forms are sized for A4 in CSS (zoom caused missing lines and uneven rows) */const c=document.querySelector('#paper.coa .cf');if(c)c.style.zoom=''}
+window.addEventListener('beforeprint',()=>fitPrint(true));
+window.addEventListener('afterprint',()=>fitPrint(false));
+
+window.addEventListener('beforeprint',()=>$$('#paper input[type=date]').forEach(e=>e.classList.toggle('em',!e.value)));
