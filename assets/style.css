@@ -153,3 +153,191 @@ tfoot td{background:#fff3c7;text-align:right;font-weight:bold}
 #lg .lgbox{text-align:center}
 #lg .lgbox input{text-align:left}
 @media(max-width:900px){.brand.logo{padding:8px}.brand.logo img{width:150px;margin:0 auto}.welcome .cap-img{height:42px}}
+
+/* ===== COA-style forms (Purchase Request, Liquidation Report, Disbursement Voucher) ===== */
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cf{min-width:720px;padding-right:34px}
+.paper.coa{background:#fff;color:#000;border-radius:8px}
+.coa .ap{color:#000;font-size:14px;margin:0 0 6px}
+.ctt{text-align:center;font-weight:bold;font-size:19px;letter-spacing:.5px;margin:10px 0 14px}
+.fm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1px;background:#000;border:2px solid #000}
+.fm.nl{gap:0;background:#fff}
+.fm.pl{gap:0 18px;background:transparent;border:0}
+.ce{background:#fff;padding:4px 7px;display:flex;flex-direction:column;justify-content:center;min-width:0;font-size:12.5px;line-height:1.35}
+.fm.pl .ce{background:transparent;padding-left:0;padding-right:0}
+.ce>span,.il>span{font-weight:600}
+.il>span{white-space:nowrap}
+.il{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap}
+.il input,.il textarea{flex:1;min-width:60px}
+.ce.ctr{text-align:center;align-items:center}
+.ce.ctr .il{justify-content:center}
+.ce.ctr input{text-align:center}
+.ce.bd{font-weight:700}
+.ce.bl{border-left:1px solid #000}
+.ce small{display:block;text-align:center;font-size:11px;color:#000;margin-top:2px}
+.ce.ind{padding-left:22px}
+.ce .ttl,.hdt{font-weight:bold;font-size:18px;letter-spacing:.5px}
+.hdt{text-align:center;margin-bottom:4px}
+.bx{border:1px solid #000;padding:0 5px;margin-right:4px}
+.sgb{min-height:40px;justify-content:flex-start}
+.sgf{padding-top:36px}
+.sg{padding-top:36px;text-align:center}
+.sg:before{content:"";display:block;border-top:1px solid #000;margin:0 18% 4px}
+.tall .il{align-items:flex-start}
+.tall textarea{min-height:68px}
+.rg{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.rd{display:inline-flex;align-items:center;gap:5px;font-size:12.5px}
+.paper.coa input,.paper.coa textarea,.paper.coa select{border:0;border-bottom:1px solid #000;border-radius:0;background:transparent;color:#000;padding:3px 3px;min-height:24px}
+.paper.coa input[type=checkbox],.paper.coa input[type=radio]{border:0;width:auto;min-height:0;display:inline-block;accent-color:#000;margin:0 6px 0 0}
+.paper.coa input[type=number]{text-align:right}
+.paper.coa .ro{border-bottom:0;font-weight:bold}
+.paper.coa input:focus,.paper.coa textarea:focus{background:#fff8d6;outline:2px solid #d9b96d}
+.cf>.fm+.fm,.cf>.fm+.tw,.cf>.tw+.fm{margin-top:-2px}
+.coa .tw{overflow:visible;border:2px solid #000;margin:0}
+.coa table{table-layout:fixed;width:100%;min-width:0;margin:0;border:0;border-radius:0;overflow:visible}
+.coa th{background:#fff;color:#000;font-size:12.5px;text-align:center;font-weight:bold;padding:8px 4px;border-right:1px solid #000;border-bottom:2px solid #000}
+.coa td{background:#fff!important;padding:0;height:30px;border-right:1px solid #000;border-bottom:1px solid #000}
+.coa tbody tr:last-child td{border-bottom:0}
+.coa th:nth-last-child(2),.coa td:nth-last-child(2){border-right:0}
+.paper.coa td input,.paper.coa td textarea{border:0;min-width:0;padding:6px 5px}
+.coa th.no,.coa td.no{width:0;padding:0;border:0;position:relative;overflow:visible;background:none!important}
+.coa td.no .x{position:absolute;left:8px;top:50%;transform:translateY(-50%)}
+.coa .tw .b{margin:0;border-radius:0;border:0;border-top:1px solid #000;width:100%;background:#faf6e8}
+@media print{
+ .paper.coa:before{display:none}
+ .sc{overflow:visible}
+ .cf{min-width:0;padding:0}
+ .coa .tw .b{display:none}
+}
+.bx{display:inline-block}
+.il input[type=checkbox],.il input[type=radio]{flex:none}
+.ce.ind span{font-weight:400}
+.paper.coa .tall textarea{min-height:68px}
+.sgb{position:relative}
+.sgb:after{content:"";position:absolute;left:7px;right:7px;bottom:7px;border-bottom:1px solid #000}
+
+/* ===== One-page printing for the COA-style forms ===== */
+@media print{
+ html,body,.app,main{height:auto!important;min-height:0!important}
+ .paper.coa{padding:0!important;margin:0!important;min-height:0!important}
+ .coa .ap{margin:0 0 3px;font-size:12px}
+ .ctt{margin:2px 0 6px;font-size:16px}
+ .ce{padding:2px 5px;font-size:11px;line-height:1.25}
+ .ce .ttl,.hdt{font-size:15px}
+ .paper.coa input,.paper.coa textarea,.paper.coa select{min-height:0;padding:1px 2px;font-size:11px}
+ .coa th{padding:4px 3px;font-size:11px}
+ .coa td{height:22px}
+ .paper.coa td input,.paper.coa td textarea{padding:2px 4px}
+ .sgb{min-height:26px}
+ .sgf,.sg{padding-top:22px}
+ .paper.coa .tall textarea{min-height:44px}
+ .fm,.tw,.cf{break-inside:avoid;page-break-inside:avoid}
+}
+@media print{
+ .cf{font-size:12px}
+ .ce{padding:4px 6px;font-size:12px}
+ .paper.coa input,.paper.coa textarea,.paper.coa select{font-size:12px}
+ .coa th{padding:7px 3px;font-size:12px}
+ .coa td{height:30px}
+ .paper.coa td textarea{height:auto!important;overflow:hidden}
+ .sgb{min-height:34px}
+ .sgf,.sg{padding-top:30px}
+ .paper.coa .tall textarea{min-height:60px}
+ .ctt{font-size:18px;margin:4px 0 10px}
+}
+@media print{
+ .paper.coa td textarea{height:22px!important;min-height:0!important;max-height:22px;overflow:hidden;resize:none}
+ .coa tbody tr{height:30px}
+}
+
+/* ===== Print fix: keep the right-hand border of COA forms from being clipped ===== */
+@media print{
+ .sc{overflow:visible!important;padding:0 4px 4px 0;box-sizing:border-box}
+ .cf{box-sizing:border-box;width:100%!important;padding:0 3px 3px 0!important}
+ .fm,.coa .tw{box-sizing:border-box;width:100%;max-width:100%}
+ .coa table{width:100%!important}
+}
+
+
+/* ===== Disbursement Voucher: match Appendix 32 proportions and box styling ===== */
+.fm.g100{grid-template-columns:repeat(100,minmax(0,1fr))}
+.ce.nb>span,.ce.nb .il>span{font-weight:400}
+.ce.nb .il{align-items:center}
+.il>.rg{font-weight:400;white-space:normal}
+.ce.bb{border-bottom:1px solid #000}
+.ce.sgl input{width:44%}
+#paper[data-f=dv] th{font-weight:400}
+.paper.coa .rd input[type=radio]{-webkit-appearance:none;appearance:none;width:15px;height:15px;min-height:0;border:1px solid #000;border-radius:0;background:#fff;margin:0 5px 0 0;position:relative;vertical-align:middle;display:inline-block}
+.paper.coa .rd input[type=radio]:checked:after{content:"\2713";position:absolute;left:1px;top:-3px;font-size:14px;line-height:1;font-weight:700}
+.paper.coa input[type=checkbox]{-webkit-appearance:none;appearance:none;width:28px;height:15px;min-height:0;border:1px solid #000;border-radius:0;background:#fff;margin:0 8px 0 0;position:relative;display:inline-block}
+.paper.coa input[type=checkbox]:checked:after{content:"\2713";position:absolute;left:8px;top:-3px;font-size:14px;line-height:1;font-weight:700}
+@media print{.ce.sgl input{width:44%}}
+
+.paper.coa .rd input[type=radio],.paper.coa .il input[type=checkbox]{flex:none;min-width:0}
+
+/* ===== DV: look like the spreadsheet original (plain boxed cells, no underlines) ===== */
+#paper[data-f=dv] input:not([type=radio]):not([type=checkbox]),#paper[data-f=dv] textarea{border-bottom:0!important}
+#paper[data-f=dv] [data-k=mo],#paper[data-f=dv] .sgl input{border-bottom:1px solid #000!important}
+#paper[data-f=dv] [data-k=mo]{flex:none;width:140px}
+#paper[data-f=dv] .sgl input{width:33%}
+#paper[data-f=dv] .sgb:after{display:none}
+#paper[data-f=dv] td{border-bottom:0}
+#paper[data-f=dv] .rg{gap:4px 26px}
+#paper[data-f=dv] .ce.ctr input{font-weight:400}
+#paper[data-f=dv] .ce input[data-k=mo]:not([type=radio]):not([type=checkbox]),#paper[data-f=dv] .ce.sgl input:not([type=radio]):not([type=checkbox]){border-bottom:1px solid #000!important}
+
+/* ===== Real borders (print-safe): grid lines no longer rely on a black background ===== */
+.fm{gap:0!important;background:#fff!important;border:0;border-top:1px solid #000;border-left:1px solid #000}
+.fm.nl{border:1px solid #000}
+.fm.pl{border:0;background:transparent!important}
+.fm:not(.nl):not(.pl)>.ce{border-right:1px solid #000;border-bottom:1px solid #000}
+.fm>.ce.nbr{border-right:0!important}
+.coa .tw{border:1px solid #000}
+.coa th{border-bottom:1px solid #000}
+.cf>.fm+.fm,.cf>.fm+.tw,.cf>.tw+.fm{margin-top:-1px}
+@media print{
+ .paper.coa input[type=date].em{color:transparent}
+ .paper.coa input[type=date]::-webkit-calendar-picker-indicator{display:none}
+}
+
+/* ===== PR and LR: print at true size on ONE A4 page (no zoom); rows stretch to fill the page ===== */
+@media print{
+ #paper[data-f=pr] .cf,#paper[data-f=lr] .cf{display:flex;flex-direction:column;min-height:262mm}
+ #paper[data-f=pr] .cf>.tw,#paper[data-f=lr] .cf>.tw{flex:1 1 auto;display:flex;border:0}
+ #paper[data-f=pr] .tw table,#paper[data-f=lr] .tw table{flex:1 1 auto;border-collapse:collapse;table-layout:fixed;width:100%}
+ #paper[data-f=pr] th,#paper[data-f=lr] th,#paper[data-f=pr] td,#paper[data-f=lr] td{border:1px solid #000!important}
+ #paper[data-f=pr] td,#paper[data-f=lr] td{position:relative;padding:0!important;height:auto}
+ #paper[data-f=pr] tbody tr,#paper[data-f=lr] tbody tr{height:7mm}
+ #paper[data-f=pr] td input,#paper[data-f=pr] td textarea,#paper[data-f=lr] td input,#paper[data-f=lr] td textarea{position:absolute;left:0;top:0;width:100%;height:100%!important;max-height:none!important;min-height:0!important;box-sizing:border-box;padding:0 4px!important;border:0!important;overflow:hidden}
+ #paper[data-f=pr] .fm.pl .ce{padding-top:2px;padding-bottom:2px}
+}
+
+@media print{
+ #paper[data-f=pr] .cf,#paper[data-f=lr] .cf{display:block;min-height:0}
+ #paper[data-f=pr] .cf>.tw,#paper[data-f=lr] .cf>.tw{display:block;flex:none}
+ #paper[data-f=pr] .tw table,#paper[data-f=lr] .tw table{flex:none}
+ #paper[data-f=pr] tbody tr,#paper[data-f=lr] tbody tr{height:7.2mm!important}
+ #paper[data-f=pr] td,#paper[data-f=lr] td{height:7.2mm!important}
+}
+@media print{
+ /* heavier grid so no PDF viewer / zoom level drops the lines */
+ #paper[data-f=pr] th,#paper[data-f=lr] th,#paper[data-f=pr] td,#paper[data-f=lr] td{border:2px solid #000!important}
+ #paper[data-f=pr] tbody tr,#paper[data-f=lr] tbody tr,#paper[data-f=pr] td,#paper[data-f=lr] td{height:7.4mm!important}
+}
+@media print{
+ /* DV: fixed compact rows so it always fits ONE A4 page without scaling */
+ #paper[data-f=dv] tbody tr{height:5.6mm!important}
+ #paper[data-f=dv] td{height:5.6mm!important;position:relative;padding:0!important}
+ #paper[data-f=dv] td input,#paper[data-f=dv] td textarea{position:absolute;left:0;top:0;width:100%;height:100%!important;max-height:none!important;min-height:0!important;box-sizing:border-box;padding:0 4px!important;border:0!important;overflow:hidden}
+ #paper[data-f=dv] th{padding:3px 3px!important}
+ #paper[data-f=dv] th:not(:nth-last-child(2)),#paper[data-f=dv] td:not(:nth-last-child(2)){border-right:2px solid #000!important}
+ #paper[data-f=dv] .sgf,#paper[data-f=dv] .sg{padding-top:18px}
+ #paper[data-f=dv] .ce{padding-top:2px;padding-bottom:2px}
+}
+/* ===== DV: match the filled-in sample (amounts right-aligned, X mark, merged title box) ===== */
+#paper[data-f=dv] input[data-n],#paper[data-f=dv] input.ro{text-align:right}
+#paper[data-f=dv] input.ro{font-weight:700}
+#paper[data-f=dv] .rd input[type=radio]:checked:after{content:"X";left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1;font-weight:700}
+#paper[data-f=dv] .enc{justify-content:space-evenly}
+#paper[data-f=dv] .enc .ttl{margin-top:6px}
+#paper[data-f=dv] [data-k=or]{flex:1 1 100%}
