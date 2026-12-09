@@ -341,3 +341,50 @@ tfoot td{background:#fff3c7;text-align:right;font-weight:bold}
 #paper[data-f=dv] .enc{justify-content:space-evenly}
 #paper[data-f=dv] .enc .ttl{margin-top:6px}
 #paper[data-f=dv] [data-k=or]{flex:1 1 100%}
+
+/* ===== DV: PAID watermark ===== */
+.cf{position:relative}
+.wm{display:none}
+#paper.paid .wm{display:block;position:absolute;left:50%;top:26%;transform:translateX(-50%) rotate(-18deg);z-index:5;pointer-events:none;
+ font:700 120px/1 Arial,Helvetica,sans-serif;letter-spacing:12px;color:rgba(200,30,30,.28);border:8px solid rgba(200,30,30,.28);border-radius:10px;padding:6px 34px;white-space:nowrap;
+ -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.paidtg{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:13.5px;font-weight:600;color:#b01e1e;cursor:pointer}
+.paidtg small{font-weight:400;color:#555}
+@media print{#paper.paid .wm{font-size:96px;border-width:6px;top:24%}}
+
+.pdb{float:right;background:#c81e1e;color:#fff;font-size:10px;font-weight:700;letter-spacing:.5px;padding:1px 7px;border-radius:9px}
+
+/* ===== Report of Checks Issued ===== */
+#paper[data-f=rci] input[data-n],#paper[data-f=rci] input.ro{text-align:right}
+#paper[data-f=rci] .cf{min-width:980px}
+#paper[data-f=rci] .ctt{margin:4px 0 8px}
+#paper[data-f=rci] .fm.pl{gap:0 18px}
+#paper[data-f=rci] td input[type=date]{text-align:center}
+#paper[data-f=rci] td input[data-c=sn]{text-align:center}
+.fm.ng{gap:0;background:transparent;border:0}
+.ce.chk{border:2px solid #000;border-bottom:0;background:#fff}
+.coa tfoot td{background:#fff;border-top:2px solid #000;border-bottom:0;border-right:0;padding:6px 6px;font-size:13px}
+.coa tfoot td.gt{text-align:right}
+.coa tfoot b[data-sum]{display:block;text-align:right}
+.rcitg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 10px;padding:10px 12px;border:1px dashed var(--ac,#b08d3a);border-radius:8px;font-size:13.5px}
+.rcitg label{display:flex;align-items:center;gap:6px;font-weight:600}
+.rcitg small{flex:1 1 100%;color:var(--muted,#666);font-weight:400}
+@page rci{size:A4 landscape;margin:10mm}
+@media print{
+ #paper[data-f=rci]{page:rci}
+ #paper[data-f=rci] .cf{font-size:11px}
+ #paper[data-f=rci] td textarea{height:auto!important;max-height:none!important;overflow:visible!important;field-sizing:content}
+ #paper[data-f=rci] td{height:22px}
+ #paper[data-f=rci] th{padding:5px 3px;font-size:11px}
+}
+@media print{
+ #paper[data-f=rci] .cf,#paper[data-f=rci] .tw{break-inside:auto;page-break-inside:auto}
+ #paper[data-f=rci] tr{break-inside:avoid;page-break-inside:avoid}
+ #paper[data-f=rci] thead{display:table-header-group}
+}
+@media print{#paper[data-f=rci] td{height:20px}}
+
+/* ===== PR and LR: amounts on the right ===== */
+#paper[data-f=pr] input[data-n],#paper[data-f=pr] input.ro,
+#paper[data-f=lr] input[data-n],#paper[data-f=lr] input.ro{text-align:right}
+#paper[data-f=pr] td input[data-c=q]{text-align:center}
