@@ -36,6 +36,12 @@ dv:{n:'Disbursement Voucher',a:'Appendix 32',coa:1,id:['dv','py'],S:[
 ['Signature :',null,'',10],['',null,'',27,{cl:'sgb'}],['Date :','rd','d',16,{i:1,cl:'nb'}],['Printed Name:','rn','',28,{cl:'nb'}],
 ['Official Receipt No. &amp; Date/Other Documents','orr','',81,{cl:'nb'}]],'g100']
 ]},
+rci:{n:'Report of Checks Issued',a:'Appendix 33',coa:1,id:['rn','pc'],S:[
+['t','REPORT OF CHECKS ISSUED'],
+['B',12,[['Period Covered :','pc','',12,{c:1,i:1,b:1}]],'pl'],
+['B',12,[['Entity Name :','en','',8,{i:1,b:1}],['',null,'',4],['Fund Cluster :','fc','',8,{i:1,b:1}],['Report No.:','rn','',4,{i:1,b:1}],['Bank Name/Account No. :','bk','',8,{i:1,b:1}],['Sheet No.:','sh','',4,{i:1,b:1}]],'pl'],
+['B',12,[['Check',null,'',17,{c:1,b:1,cl:'chk'}],['',null,'',83]],'g100 ng'],
+['T','rows',10,[['Date','dt','d',10],['Serial No.','sn','t',7],['DV/Payroll No.','dv','t',11],['ORS/BURS No.','or','t',11],['Payee','py','t',15],['UACS Object Code','uc','t',10],['Nature of Payment','p','a',24],['Amount','a','n',12]],['a'],'Grand Total']]},
 jev:{n:'Journal Entry Voucher',a:'Appendix 36',id:['jev'],S:[['f',2,[...EF,['JEV No.','jev'],['Date','dt','d']]],
 ['T','rows',15,[['Responsibility Center','rc','t'],['Accounts and Explanation','p','a'],['UACS Object Code','uc','t'],['P','pr','t'],['Debit','d','n'],['Credit','c','n']],['d','c']],
 ['f',2,[['Prepared by (Accounting Personnel)','pb'],['Certified Correct (Head, Accounting Division/Unit)','cc']]]]},
@@ -99,7 +105,7 @@ async function loadAll(){
  const{data,error}=await SB.from('records').select('*');if(error)throw error;
  DB=[];data.forEach(x=>{if(x.form=='_shop')SHOP=x.v||{};else DB.push({id:x.id,f:x.form,v:x.v||{},t:x.t||{},u:Date.parse(x.updated_at)})})}
 function blank(f){return{id:Date.now()+''+Math.random().toString(36).slice(2,5),f,v:pre(f),t:{},u:0}}
-function pre(f){const j=JSON.stringify(F[f].S),v={};if(j.includes('"en"')){v.en=SHOP.name||'TEMTOPIA';if(SHOP.fc)v.fc=SHOP.fc}if(j.includes('"dt"'))v.dt=TD;return v}
+function pre(f){const j=JSON.stringify(F[f].S),v={};if(j.includes('"en"')){v.en=SHOP.name||'TEMTOPIA';if(SHOP.fc)v.fc=SHOP.fc}if(j.includes('"dt"'))v.dt=TD;if(f=='rci'){v.pf=TD.slice(0,8)+'01';v.pt=TD.slice(0,8)+String(new Date(+TD.slice(0,4),+TD.slice(5,7),0).getDate())}return v}
 function ctl(t,a){
  if(t=='d')return`<input type=date ${a}>`;
  if(t=='n'){const k=(a.match(/data-(?:k|c)=(\w+)/)||[])[1];return`<input type=text inputmode=decimal ${QTY.includes(k)?'':'data-n=1 '}${a}>`}
@@ -123,7 +129,7 @@ function tbl(s){
  let h=`<div class=tw><table><thead><tr>${cols.map(c=>`<th${c[3]?` style="width:${c[3]}%"`:''}>${c[0]}</th>`).join('')}<th class=no></th></tr></thead><tbody>`;
  rows.forEach((r,i)=>{h+='<tr>'+cols.map(c=>`<td>${ctl(c[2],`data-t=${k} data-i=${i} data-c=${c[1]}`)}</td>`).join('')+`<td class=no><button class=x data-del="${k}:${i}">×</button></td></tr>`});
  h+='</tbody>';
- if(sum){const f=cols.findIndex(c=>sum.includes(c[1]));h+=`<tfoot><tr><td colspan=${f}><b>Totals</b></td>`+cols.slice(f).map(c=>`<td>${sum.includes(c[1])?`<b data-sum="${k}:${c[1]}"></b>`:''}</td>`).join('')+'<td class=no></td></tr></tfoot>'}
+ if(sum){const f=cols.findIndex(c=>sum.includes(c[1]));h+=`<tfoot><tr><td colspan=${f}${s[5]?' class=gt':''}><b>${s[5]||'Totals'}</b></td>`+cols.slice(f).map(c=>`<td>${sum.includes(c[1])?`<b data-sum="${k}:${c[1]}"></b>`:''}</td>`).join('')+'<td class=no></td></tr></tfoot>'}
  const ad=`<button class="no b" data-add=${k}>+ Add row</button>`;
  return F[cur.f].coa?h+`</table>${ad}</div>`:h+`</table></div>${ad}`}
 function build(){
@@ -135,7 +141,8 @@ function build(){
   else if(s[0]=='B')h+=`<div class="fm ${s[3]||''}">${s[2].map(cell).join('')}</div>`;
   else h+=tbl(s)});
  $('#paper').classList.toggle('coa',!!f.coa);$('#paper').dataset.f=cur.f;
- $('#paper').innerHTML=f.coa?`<div class=sc><div class=cf><div class=ap>${f.a}</div>${h}</div></div>`:h;
+ $('#paper').innerHTML=f.coa?(cur.f=='rci'?'<div class="no rcitg"><b>Fill from Disbursement Vouchers</b><label>From <input type=date data-k=pf></label><label>To <input type=date data-k=pt></label><button class=p id=rcl>Load checks</button><small>Takes every voucher that has a Check No. and Check Date within these dates. You can still edit any row afterwards.</small></div>':'')+(cur.f=='dv'?'<label class="no paidtg"><input type=checkbox data-k=paid> Mark as PAID <small>(stamps a PAID watermark on the screen and on the printed voucher)</small></label>':'')+`<div class=sc><div class=cf>${cur.f=='dv'?'<div class=wm>PAID</div>':''}<div class=ap>${f.a}</div>${h}</div></div>`:h;
+ $('#paper').classList.toggle('paid',cur.f=='dv'&&!!cur.v.paid);
  $$('[data-k]').forEach(e=>setv(e,cur.v[e.dataset.k]));
  $$('[data-t]').forEach(e=>setv(e,(cur.t[e.dataset.t][e.dataset.i]||{})[e.dataset.c]));
  calc();fit();document.title=f.n}
@@ -173,6 +180,7 @@ document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.datase
 document.addEventListener('input',e=>{
  if(e.target.dataset&&e.target.dataset.n)e.target.value=e.target.value.replace(/[^0-9.\-]/g,'');
  const d=e.target.dataset;
+ if(d.k=='paid')$('#paper').classList.toggle('paid',e.target.checked);
  if(d.k)cur.v[d.k]=e.target.type=='checkbox'?e.target.checked:e.target.value;
  else if(d.t)cur.t[d.t][d.i][d.c]=e.target.value;else return;
  calc();if(e.target.tagName=='TEXTAREA')fit();touch()});
@@ -180,13 +188,28 @@ document.addEventListener('click',e=>{
  const d=e.target.dataset;
  if(d.add){cur.t[d.add].push({});build();touch()}
  if(d.del){const[k,i]=d.del.split(':');cur.t[k].splice(+i,1);build();touch()}});
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function periodText(a,b){const d=new Date(a+'T00:00:00'),e=new Date(b+'T00:00:00'),L=x=>MN[x.getMonth()]+' '+x.getDate();
+ if(a==b)return L(d)+', '+d.getFullYear();
+ return d.getFullYear()==e.getFullYear()&&d.getMonth()==e.getMonth()?`${L(d)}-${e.getDate()}, ${d.getFullYear()}`:d.getFullYear()==e.getFullYear()?`${L(d)} - ${L(e)}, ${d.getFullYear()}`:`${L(d)}, ${d.getFullYear()} - ${L(e)}, ${e.getFullYear()}`}
+function loadChecks(){
+ const a=cur.v.pf,b=cur.v.pt;if(!a||!b||a>b)return alert('Pick a valid From and To date first.');
+ const dvs=DB.filter(r=>r.f=='dv'&&r.v.ch&&r.v.chd&&r.v.chd>=a&&r.v.chd<=b).sort((x,y)=>(num(x.v.ch)-num(y.v.ch))||String(x.v.ch).localeCompare(String(y.v.ch)));
+ if(!dvs.length)return alert('No Disbursement Vouchers have a Check No. and Check Date between those dates.');
+ if((cur.t.rows||[]).some(r=>Object.values(r).some(Boolean))&&!confirm('Replace the current rows with '+dvs.length+' check(s) from the vouchers?'))return;
+ cur.t.rows=dvs.map(r=>{const v=r.v,t=r.t.rows||[],ac=r.t.acct||[];
+  return{dt:v.chd,sn:v.ch,dv:v.dv||'',or:v.or||'',py:v.py||'',uc:(ac.find(x=>x.uc)||{}).uc||'',p:(t.find(x=>x.p)||{}).p||'',a:(v.due!=null&&v.due!=='')?v.due:t.reduce((n,x)=>n+num(x.a),0)}});
+ const bk=dvs.map(r=>r.v.bk).find(Boolean),fc=dvs.map(r=>r.v.fc).find(Boolean);
+ if(bk)cur.v.bk=bk;if(fc&&!cur.v.fc)cur.v.fc=fc;
+ cur.v.pc=periodText(a,b);build();touch();$('#st').textContent=dvs.length+' check(s) loaded from vouchers'}
 function vals(r){return[...Object.values(r.v),...Object.values(r.t).flat().flatMap(Object.values)].map(String)}
+const pdb=r=>r.f=='dv'&&r.v.paid?' <span class=pdb>PAID</span>':'';
 function list(){
  const q=$('#q').value.toLowerCase().trim().split(/\s+/).filter(Boolean),fl=$('#flt').value;
- const res=DB.filter(r=>PG[pg].f.includes(r.f)&&(!fl||r.f==fl)&&q.every(w=>(vals(r).join('\n')+F[r.f].n).toLowerCase().includes(w)));
+ const res=DB.filter(r=>PG[pg].f.includes(r.f)&&(!fl||r.f==fl)&&q.every(w=>(vals(r).join('\n')+F[r.f].n+(r.f=='dv'&&r.v.paid?' paid':'')).toLowerCase().includes(w)));
  $('#list').innerHTML=res.length?res.map(r=>{
   const m=q.length?vals(r).find(x=>x.toLowerCase().includes(q[0])):'';
-  return`<li data-id="${r.id}" class="${r===cur?'on':''}"><b>${F[r.f].n}</b><small>${esc(title(r))}</small>${m?`<small>match: ${esc(m.slice(0,40))}</small>`:''}</li>`}).join(''):'<li style="cursor:default;opacity:.6">No saved records</li>'}
+  return`<li data-id="${r.id}" class="${r===cur?'on':''}"><b>${F[r.f].n}${pdb(r)}</b><small>${esc(title(r))}</small>${m?`<small>match: ${esc(m.slice(0,40))}</small>`:''}</li>`}).join(''):'<li style="cursor:default;opacity:.6">No saved records</li>'}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const PG={
@@ -194,7 +217,7 @@ dashboard:{u:'index.html',t:'TEMTOPIA Dashboard',s:'Overview of shop activity, s
 sales:{u:'sales.html',t:'Sales Management',s:'Daily sales ledger, sales history, and transactions.',i:'₱',m:'Sales Management',f:['dsl']},
 accounting:{u:'accounting.html',t:'Accounting',s:'General Ledger, Subsidiary Ledger, and Journal Entries.',i:'📒',m:'Accounting',f:['gl','sl','jev']},
 inventory:{u:'inventory.html',t:'Inventory',s:'Supplies Ledger, Stock Card, and Purchase Orders.',i:'📦',m:'Inventory',f:['slc','sc','po']},
-other:{u:'other.html',t:'Other Forms',s:'Disbursement Vouchers, Purchase Requests, and Liquidation Reports.',i:'🧾',m:'Other Forms',f:['dv','pr','lr']},
+other:{u:'other.html',t:'Other Forms',s:'Disbursement Vouchers, Reports of Checks Issued, Purchase Requests, and Liquidation Reports.',i:'🧾',m:'Other Forms',f:['dv','rci','pr','lr']},
 settings:{u:'settings.html',t:'Settings & Backup',s:'Shop information, data export, and data restoration.',i:'⚙️',m:'Settings & Backup',f:[]}};
 $('#nav').innerHTML=Object.entries(PG).map(([k,p])=>`<a href="${p.u}" data-p=${k}><i>${p.i}</i>${p.m}</a>`).join('');
 function route(){
@@ -219,7 +242,7 @@ function dash(v){
  const recent=[...DB].sort((a,b)=>b.u-a.u).slice(0,6);
  v.innerHTML=`<div class=cards>${C.map(c=>`<div class=card><small>${c[0]}</small><b>${c[1]}</b></div>`).join('')}</div>
 <div class=two><div><h3>Records by section</h3>${Object.entries(PG).filter(([k,p])=>p.f.length).map(([k,p])=>`<a class=row href="${p.u}"><span>${p.i} ${p.m}</span><b>${sum(p.f,f=>by(f).length)}</b></a>`).join('')}</div>
-<div class=rec><h3>Recently updated</h3><ul style="display:block;max-height:none">${recent.length?recent.map(r=>`<li data-id="${r.id}"><b>${F[r.f].n}</b><small>${esc(title(r))}</small></li>`).join(''):'<li style="cursor:default;opacity:.6">No saved records yet. Open a section to create one.</li>'}</ul></div></div>`}
+<div class=rec><h3>Recently updated</h3><ul style="display:block;max-height:none">${recent.length?recent.map(r=>`<li data-id="${r.id}"><b>${F[r.f].n}${pdb(r)}</b><small>${esc(title(r))}</small></li>`).join(''):'<li style="cursor:default;opacity:.6">No saved records yet. Open a section to create one.</li>'}</ul></div></div>`}
 
 function sett(v){
  v.innerHTML=`<div class=paper style="min-height:0"><h2>SHOP INFORMATION</h2><div class=g style="--c:2">${[['Shop Name','name'],['Address','addr'],['Owner / Proprietor','own'],['TIN','tin'],['Default Fund Cluster','fc']].map(x=>`<label><span>${x[0]}</span><input data-s=${x[1]} value="${esc(SHOP[x[1]]||'')}"></label>`).join('')}</div>
@@ -233,6 +256,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.n){cur=blank(t.dataset.n);build();list();$('#st').textContent='New (unsaved)';scrollTo(0,0)}
  if(li){cur=DB.find(r=>r.id==li.dataset.id);const k=Object.keys(PG).find(k=>PG[k].f.includes(cur.f));if(k!=pg){sessionStorage.setItem('tt_open',cur.id);location.href=PG[k].u}else{build();list();$('#st').textContent='';scrollTo(0,0)}}
  if(id=='pr')print();
+ if(id=='rcl')loadChecks();
  if(id=='so')SB.auth.signOut().then(()=>location.reload());
  if(id=='dup'){const c=blank(cur.f);c.v=JSON.parse(JSON.stringify(cur.v));c.t=JSON.parse(JSON.stringify(cur.t));cur=c;build();touch()}
  if(id=='del'){if(!confirm('Delete this record?'))return;const g=cur;DB=DB.filter(r=>r!==g);remove(g);cur=blank(cur.f);build();list();$('#st').textContent='Record deleted'}
